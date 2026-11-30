@@ -64,9 +64,12 @@ async function fetchAllRooms() {
   }
 }
 
+// Même règle que cleanRoomSlug() du Worker (étape 6a-ter, qui 301 toute autre
+// forme vers celle-ci). Ne pas tronquer : la troncature créait une 2e URL pour
+// les slugs longs (2026-11-30).
 function cleanSlug(s) {
   return s.trim().toLowerCase().replace(/\s+/g, '-')
-    .replace(/[^\p{L}\p{N}.()-]/gu, '').slice(0, 76);
+    .replace(/[^\p{L}\p{N}.()-]/gu, '');
 }
 
 function xmlEscape(s) {
