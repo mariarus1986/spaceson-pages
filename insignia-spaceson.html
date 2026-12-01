@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insignia SpacesON para tu web | SpacesON</title>
+  <meta name="description" content="Añade la insignia «Reserva este espacio en SpacesON» a la web de tu centro y recibe más solicitudes en tu ficha.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://www.spaces-on.com/insignia-spaceson">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#0b1c30;background:#f8f9ff;line-height:1.55}
+    header{background:#003f87;color:#fff;padding:14px 20px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px}
+    main{max-width:820px;margin:0 auto;padding:32px 20px 60px}
+    h1{font-size:30px;line-height:1.2;margin:0 0 10px}
+    h2{font-size:20px;margin:34px 0 10px}
+    .lead{font-size:17px;color:#43546b;margin:0 0 26px}
+    .card{background:#fff;border:1px solid #dce9ff;border-radius:14px;padding:22px;margin:0 0 18px}
+    label{display:block;font-weight:600;margin:0 0 6px}
+    input[type=text],input[type=url]{width:100%;padding:11px 12px;border:1px solid #b9c8e0;border-radius:9px;font-size:15px}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    @media(max-width:640px){.row{grid-template-columns:1fr}}
+    .styles{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
+    .styles label{display:flex;align-items:center;gap:8px;font-weight:400;cursor:pointer;border:1px solid #dce9ff;border-radius:10px;padding:8px 10px;background:#fff}
+    .preview{display:flex;align-items:center;justify-content:center;min-height:110px;background:repeating-conic-gradient(#eef3fb 0% 25%,#fff 0% 50%) 50%/22px 22px;border-radius:10px;margin:8px 0 14px}
+    textarea{width:100%;min-height:118px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;padding:12px;border:1px solid #b9c8e0;border-radius:9px;background:#f8f9ff;resize:vertical}
+    button{background:#003f87;color:#fff;border:0;border-radius:9px;padding:11px 18px;font-size:15px;font-weight:600;cursor:pointer}
+    button:hover{background:#00306a}
+    .msg{color:#0a7a3d;font-weight:600;margin-left:10px}
+    .err{color:#b42318;font-size:14px;margin-top:6px;display:none}
+    ol li,ul li{margin:6px 0}
+    .muted{color:#5b6b82;font-size:14px}
+  </style>
+</head>
+<body>
+<header><a href="https://www.spaces-on.com/">SpacesON</a></header>
+<main>
+  <h1>Añade la insignia SpacesON a tu web</h1>
+  <p class="lead">Coloca la insignia «Reserva este espacio en SpacesON» en la web de tu centro: tus visitantes llegan directamente a tu ficha, y tu ficha gana visibilidad en Google.</p>
+
+  <div class="card">
+    <div class="row">
+      <div>
+        <label for="url">Enlace de tu ficha en SpacesON</label>
+        <input type="url" id="url" placeholder="https://www.spaces-on.com/espacio-horas/1304-sala-...">
+        <div class="err" id="err">Pega el enlace de tu ficha (debe empezar por https://www.spaces-on.com/).</div>
+      </div>
+      <div>
+        <label for="name">Nombre de tu espacio o sala</label>
+        <input type="text" id="name" placeholder="Ej.: Sala de reuniones Arago 308">
+      </div>
+    </div>
+    <label style="margin-top:16px">Estilo</label>
+    <div class="styles">
+      <label><input type="radio" name="st" value="" checked> <img src="https://pages.spaces-on.com/img/insignia-spaceson.svg" width="180" height="48" alt=""></label>
+      <label><input type="radio" name="st" value="-azul"> <img src="https://pages.spaces-on.com/img/insignia-spaceson-azul.svg" width="180" height="48" alt=""></label>
+    </div>
+  </div>
+
+  <div class="card">
+    <label>Vista previa</label>
+    <div class="preview" id="preview"></div>
+    <label for="code">Código para tu web (HTML)</label>
+    <textarea id="code" readonly></textarea>
+    <p style="margin:12px 0 0"><button type="button" id="copy">Copiar código</button><span class="msg" id="ok"></span></p>
+  </div>
+
+  <h2>Cómo instalarla</h2>
+  <ol>
+    <li><strong>WordPress:</strong> añade un bloque «HTML personalizado» (en el pie de página, en la página de tus salas o en la de contacto) y pega el código.</li>
+    <li><strong>Wix:</strong> Añadir → Insertar código → «Insertar HTML» y pega el código.</li>
+    <li><strong>Squarespace / Webflow / Jimdo:</strong> usa el bloque «Código» o «Embed».</li>
+    <li><strong>¿No puedes pegar HTML?</strong> Añade un enlace de texto normal, por ejemplo «Reserva nuestra sala en SpacesON», apuntando al enlace de tu ficha.</li>
+  </ol>
+  <p class="muted">¿Dudas? Escríbenos a soporte@spaces-on.com y lo instalamos contigo.</p>
+</main>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var q=new URLSearchParams(location.search);
+  if(q.get('s')) $('url').value='https://www.spaces-on.com/espacio-horas/'+q.get('s');
+  if(q.get('u')) $('url').value=q.get('u');
+  if(q.get('n')) $('name').value=q.get('n');
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+  function build(){
+    var u=$('url').value.trim(), n=$('name').value.trim();
+    var st=document.querySelector('input[name=st]:checked').value;
+    var ok=/^https:\/\/www\.spaces-on\.com\/\S+$/.test(u);
+    $('err').style.display=(u&&!ok)?'block':'none';
+    if(!ok) u='https://www.spaces-on.com/';
+    u=u.split('#')[0].split('?')[0];
+    var alt=n?('Reserva '+n+' en SpacesON'):'Reserva este espacio en SpacesON';
+    var code='<a href="'+esc(u)+'" target="_blank" rel="noopener" title="'+esc(alt)+'">'+
+      '<img src="https://pages.spaces-on.com/img/insignia-spaceson'+st+'.svg" width="240" height="64" alt="'+esc(alt)+'" loading="lazy" style="border:0">'+
+      '</a>';
+    $('code').value=code;
+    $('preview').innerHTML=code;
+  }
+  ['url','name'].forEach(function(id){$(id).addEventListener('input',build)});
+  document.querySelectorAll('input[name=st]').forEach(function(r){r.addEventListener('change',build)});
+  $('copy').addEventListener('click',function(){
+    var t=$('code');t.select();
+    (navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).catch(function(){document.execCommand('copy')});
+    $('ok').textContent='¡Copiado!';setTimeout(function(){$('ok').textContent=''},2500);
+  });
+  build();
+})();
+</script>
+</body>
+</html>
