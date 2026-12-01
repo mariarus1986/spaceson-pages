@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Build the rich /salas-de-reuniones-tarragona page from the despachos-sevilla template.
-Inventory = real rooms published in SpacesON (Bubble Live, 30/11/2026)."""
+Inventory = real rooms published in SpacesON (Bubble Live, 30/11/2026).
+Ordering: rooms with premium=True first (real subscribers only, list given by the owner), then by price/h.
+No Tarragona room is premium as of 01/12/2026 (Bettatur removed by the owner)."""
 import json, html, sys, os
 
 SP = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -110,7 +112,7 @@ schema = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'ListItem', 'position': 3, 'name': 'Salas de reuniones en Tarragona', 'item': URL}]},
     {'@type': 'ItemList', 'name': 'Salas de reuniones por horas en Tarragona', 'numberOfItems': N,
      'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': BASE + '/espacio-horas/' + r['path'], 'name': r['name']}
-                         for i, r in enumerate(TGN)]},
+                         for i, r in enumerate(sorted(TGN, key=lambda r: (not r.get('premium'), r['h'])))]},
     {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in FAQ]},
 ]}
 
@@ -143,7 +145,7 @@ page = f'''<!DOCTYPE html>
   <meta property="og:title" content="{E(TITLE)}">
   <meta property="og:description" content="{E(DESC)}">
   <meta property="og:url" content="{URL}">
-  <meta property="og:image" content="{TGN[0]['img']}">
+  <meta property="og:image" content="{TGN[1]['img']}">
   <meta property="og:site_name" content="SpacesON">
   <meta name="twitter:card" content="summary_large_image">
 {head_assets}
@@ -169,7 +171,7 @@ page = f'''<!DOCTYPE html>
 <main class="pt-20">
 <section class="relative min-h-[760px] flex items-center overflow-hidden" aria-label="{H1}">
     <div class="absolute inset-0 z-0">
-      <img src="{TGN[0]['img']}" alt="Sala de reuniones por horas en el centro de Tarragona" class="w-full h-full object-cover" fetchpriority="high">
+      <img src="{TGN[1]['img']}" alt="Sala de reuniones por horas en Tarragona" class="w-full h-full object-cover" fetchpriority="high">
       <div class="absolute inset-0 bg-gradient-to-r from-[#001c40]/95 via-[#003f87]/85 to-[#003f87]/60"></div>
     </div>
     <div class="max-w-container mx-auto px-6 lg:px-8 relative z-10 w-full py-20 grid lg:grid-cols-2 gap-12 items-center">
@@ -201,7 +203,7 @@ page = f'''<!DOCTYPE html>
         <h2 class="font-manrope text-3xl font-semibold text-primary mb-3">Salas de reuniones disponibles en Tarragona</h2>
         <p class="text-lg text-on-surface-variant">Precio por hora fijado por cada espacio. Contactas directamente con el centro, sin comisiones.</p>
       </div>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{''.join(card(r) for r in TGN)}</div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{''.join(card(r) for r in sorted(TGN, key=lambda r: (not r.get('premium'), r['h'])))}</div>
       <div class="mt-10 text-center"><a href="{LIST}" class="inline-flex items-center gap-2 bg-primary text-on-primary font-bold px-6 py-3 rounded-lg hover:bg-primary-container transition-colors">Ver todas las salas de reuniones en Tarragona <span aria-hidden="true">→</span></a></div>
     </div>
   </section>
@@ -216,7 +218,7 @@ page = f'''<!DOCTYPE html>
           <p>El <strong>alquiler de una sala de reuniones en Tarragona por horas</strong> es la forma más sencilla de tener un espacio profesional sin pagar una oficina todo el mes. Reservas las horas que necesitas para ver a un cliente, entrevistar a un candidato o reunir a tu equipo, y te despreocupas de la limpieza, la conexión y el mobiliario.</p>
           <p>Hoy hay <strong>{N} salas de reuniones en Tarragona</strong> publicadas en SpacesON. El precio va de <strong>{PMIN} a {PMAX} €/hora</strong> y la mitad cuesta {PMED} €/hora o menos. Si la necesitas toda la mañana o toda la tarde, la <strong>media jornada sale entre 40 y 60 €</strong>, y la jornada completa entre 60 y 100 €. Son precios fijados por cada espacio; algunos los indican sin IVA, así que conviene confirmarlo al reservar.</p>
           <p>Para <strong>reuniones pequeñas de 2 a 6 personas</strong> hay dos opciones dentro de coworkings: una sala para 4 personas con mesa redonda y pizarra en la Avinguda de Roma, que se reserva desde una sola hora a {TGN[2]['h']} €/h, y la sala de Tarragona Platja para 6 personas, con TV para videollamadas, agua y café, a {TGN[4]['h']} €/h.</p>
-          <p>Si buscas una <strong>sala de reuniones cerca del centro histórico de Tarragona</strong>, la más solicitada es la del centro de negocios de la Via de l'Imperi Romà: una sala luminosa para 10 personas, en un edificio emblemático junto al Ayuntamiento y a un paso de la Rambla Nova, con recepción y sala de espera. Está a unos 10 minutos de la estación de tren y de autobuses y tiene el Parking Saavedra delante del edificio. Cuesta {TGN[0]['h']} €/hora con un mínimo de 2 horas.</p>
+          <p>Si buscas una <strong>sala de reuniones cerca del centro histórico de Tarragona</strong>, una buena opción es la del centro de negocios de la Via de l'Imperi Romà: una sala luminosa para 10 personas, en un edificio emblemático junto al Ayuntamiento y a un paso de la Rambla Nova, con recepción y sala de espera. Está a unos 10 minutos de la estación de tren y de autobuses y tiene el Parking Saavedra delante del edificio. Cuesta {TGN[0]['h']} €/hora con un mínimo de 2 horas.</p>
           <p>Para <strong>formaciones y grupos medianos</strong>, la sala de la Avinguda dels Països Catalans admite hasta 20 personas (15 en mesa de consejo) e incluye proyector, climatización y mucha luz natural. Y para <strong>jornadas, presentaciones o eventos de empresa</strong>, la Sala Atrium, en la Rambla Nova, recibe hasta 30 personas en formato teatro; el equipo del espacio te asesora para organizar la reunión, la convención o la celebración. Se alquila a partir de 6 horas.</p>
           <p>Antes de reservar, revisa tres cosas: el <strong>número de personas</strong> y la disposición que necesitas (consejo, en U o teatro), el <strong>tiempo mínimo</strong> de reserva, que va de 1 a 6 horas según la sala, y si necesitas <strong>proyector o pantalla</strong> para presentar. Si no encuentras lo que buscas, cuéntanos la fecha y el número de asistentes y te enviamos opciones en menos de 24 horas.</p>
         </div>
