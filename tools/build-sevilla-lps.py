@@ -15,7 +15,7 @@ SP = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 tpl = open(os.path.join(SP, 'despachos-sevilla.html'), encoding='utf-8').read().split('\n')
 BASE = 'https://www.spaces-on.com'
 E = html.escape
-PREMIUM_COMPANIES = {'TELESECRETARIADO AM COMUNICACIONES'}
+PREMIUM_COMPANIES = {'TELESECRETARIADO AM COMUNICACIONES', 'Arcadia Coworking'}
 
 ROOMDATA = {
  "919300": {
